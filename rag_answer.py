@@ -36,10 +36,12 @@ def _get_embedder():
     global _embedder
     if _embedder is None:
         from sentence_transformers import SentenceTransformer
+        import torch
         _embedder = SentenceTransformer(
-            "sentence-transformers/paraphrase-MiniLM-L3-v2", device="cpu"
+            "sentence-transformers/paraphrase-MiniLM-L3-v2",
+            device="cpu",
+            model_kwargs={"torch_dtype": torch.float16},
         )
-        _embedder.half()  # float16 — halves memory usage
     return _embedder
 
 
