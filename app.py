@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 from router import classify_intent
 from build_catalog import search_catalog
-from rag_answer import answer_from_docs, _get_embedder, _get_collection
+from rag_answer import answer_from_docs, _get_collection
 
 load_dotenv()
 
@@ -30,8 +30,7 @@ request_log: list[dict] = []
 
 @app.on_event("startup")
 def warm_caches():
-    """Pre-load heavy models at startup and verify index exists."""
-    _get_embedder()
+    """Verify index exists at startup (embedder loads lazily on first request)."""
     try:
         collection = _get_collection()
         if collection is None:

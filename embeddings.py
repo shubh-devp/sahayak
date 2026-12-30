@@ -124,7 +124,7 @@ def build_index(model):
 
 def main():
     """CLI entry point (standalone usage: python embeddings.py)."""
-    print("--- Loading embedding model (all-MiniLM-L6-v2, half precision) ---")
+    print("--- Loading embedding model (paraphrase-MiniLM-L3-v2, half precision) ---")
     model = SentenceTransformer("sentence-transformers/paraphrase-MiniLM-L3-v2")
     model.half()  # float16 — halves memory usage
     gc.collect()  # free float32 memory immediately
