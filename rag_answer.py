@@ -37,7 +37,7 @@ def _get_embedder():
     if _embedder is None:
         from sentence_transformers import SentenceTransformer
         _embedder = SentenceTransformer(
-            "sentence-transformers/all-MiniLM-L6-v2", device="cpu"
+            "sentence-transformers/paraphrase-MiniLM-L3-v2", device="cpu"
         )
         _embedder.half()  # float16 — halves memory usage
     return _embedder
