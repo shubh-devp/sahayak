@@ -9,13 +9,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
 
-COPY app.py router.py build_catalog.py rag_answer.py embeddings.py ./
+COPY app.py router.py build_catalog.py rag_answer.py embeddings.py entrypoint.sh ./
 COPY frontend/ frontend/
 COPY data/pdfs/ data/pdfs/
 
-# Build the search index from source PDFs/texts
-RUN python embeddings.py
+RUN chmod +x entrypoint.sh
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["./entrypoint.sh"]
