@@ -39,6 +39,7 @@ def _get_embedder():
         _embedder = SentenceTransformer(
             "sentence-transformers/all-MiniLM-L6-v2", device="cpu"
         )
+        _embedder.half()  # float16 — halves memory usage
     return _embedder
 
 

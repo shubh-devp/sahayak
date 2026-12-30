@@ -10,7 +10,6 @@ RUN pip install --no-cache-dir --prefer-binary -r requirements.txt
 COPY app.py router.py build_catalog.py rag_answer.py embeddings.py entrypoint.sh ./
 COPY frontend/ frontend/
 COPY data/pdfs/ data/pdfs/
-COPY data/chroma/ data/chroma/
 
 RUN chmod +x entrypoint.sh
 

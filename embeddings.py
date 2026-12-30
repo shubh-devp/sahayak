@@ -81,8 +81,9 @@ def main():
     docs = collect_documents()
     print(f"\nTotal source files with content: {len(docs)}")
 
-    print("\n--- Loading embedding model (all-MiniLM-L6-v2) ---")
+    print("\n--- Loading embedding model (all-MiniLM-L6-v2, half precision) ---")
     model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+    model.half()  # float16 — halves memory usage
 
     print(f"\n--- Opening ChromaDB ({COLLECTION_NAME}) ---")
     client = chromadb.PersistentClient(path=str(CHROMA_DIR))
