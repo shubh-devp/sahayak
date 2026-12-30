@@ -13,7 +13,7 @@ from pydantic import BaseModel
 
 from router import classify_intent
 from build_catalog import search_catalog
-from rag_answer import answer_from_docs, _get_embedder, _get_collection
+from rag_answer import answer_from_docs, _get_embedder, _get_collection, reset_collection_cache
 
 load_dotenv()
 
@@ -59,6 +59,7 @@ def _build_index():
 
         model = _get_embedder()  # reuse cached model — zero extra memory
         build_index(model=model)
+        reset_collection_cache()  # invalidate stale None cache so /ask queries the real index
         print("--- Background index build complete ---")
     except Exception as e:
         print(f"--- Background index build FAILED: {e} ---")
