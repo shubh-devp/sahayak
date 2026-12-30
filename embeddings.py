@@ -76,18 +76,14 @@ def collect_documents():
     return docs
 
 
-def main():
+def build_index(model):
+    """Build ChromaDB index using a pre-loaded model (same-process, no extra memory)."""
     print("--- Collecting documents ---")
     docs = collect_documents()
     print(f"\nTotal source files with content: {len(docs)}")
 
-    print("\n--- Loading embedding model (all-MiniLM-L6-v2, half precision) ---")
-    model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
-    model.half()  # float16 — halves memory usage
-
     print(f"\n--- Opening ChromaDB ({COLLECTION_NAME}) ---")
     client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-    # Drop and rebuild collection to avoid duplicates
     try:
         client.delete_collection(COLLECTION_NAME)
     except Exception:
@@ -123,6 +119,14 @@ def main():
     count = collection.count()
     print(f"\nDone in {elapsed:.0f}s. '{COLLECTION_NAME}' saved to {CHROMA_DIR}")
     print(f"ChromaDB reports {count} chunks.")
+
+
+def main():
+    """CLI entry point (standalone usage: python embeddings.py)."""
+    print("--- Loading embedding model (all-MiniLM-L6-v2, half precision) ---")
+    model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+    model.half()  # float16 — halves memory usage
+    build_index(model)
 
 
 if __name__ == "__main__":

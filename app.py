@@ -1,7 +1,9 @@
 """FastAPI application serving /ask, /logs, /health endpoints."""
 
+import threading
 import time
 from datetime import datetime
+from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
@@ -17,15 +19,7 @@ load_dotenv()
 
 app = FastAPI(title="sahayak")
 
-
-@app.on_event("startup")
-def warm_caches():
-    """Pre-load heavy models at startup to avoid timeout on first request."""
-    _get_embedder()
-    try:
-        _get_collection()
-    except Exception:
-        pass  # Collection may not exist yet (index still building)
+_index_building = False
 
 app.add_middleware(
     CORSMiddleware,
@@ -36,6 +30,40 @@ app.add_middleware(
 )
 
 request_log: list[dict] = []
+
+
+@app.on_event("startup")
+def warm_caches():
+    """Pre-load heavy models at startup and build index if missing."""
+    _get_embedder()
+
+    # Check if index already exists
+    collection = _get_collection()
+    if collection is not None:
+        print("--- Index already exists, skipping build ---")
+        return
+
+    # Build index in background thread — only ONE model copy in ONE process
+    print("--- Starting background index build ---")
+    global _index_building
+    _index_building = True
+    thread = threading.Thread(target=_build_index, daemon=True)
+    thread.start()
+
+
+def _build_index():
+    """Build ChromaDB index from within the uvicorn process (no extra model)."""
+    global _index_building
+    try:
+        from embeddings import build_index
+
+        model = _get_embedder()  # reuse cached model — zero extra memory
+        build_index(model=model)
+        print("--- Background index build complete ---")
+    except Exception as e:
+        print(f"--- Background index build FAILED: {e} ---")
+    finally:
+        _index_building = False
 
 
 class AskRequest(BaseModel):
@@ -105,6 +133,14 @@ def health():
         "documents_indexed": 36,
         "chunks_indexed": 60135,
         "total_requests_served": len(request_log),
+    }
+
+
+@app.get("/status")
+def status():
+    return {
+        "index_building": _index_building,
+        "healthy": True,
     }
 
 
