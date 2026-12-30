@@ -13,20 +13,30 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent
 CHROMA_DIR = BASE_DIR / "data" / "chroma"
 COLLECTION_NAME = "sahayak_docs"
-N_RESULTS = 12
+N_RESULTS = 5
 CONFIDENCE_THRESHOLD = 0.3
+
+# Cache heavy objects at module level so they load once at startup
+_collection = None
+_embedder = None
 
 
 def _get_collection():
-    client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-    return client.get_collection(COLLECTION_NAME)
+    global _collection
+    if _collection is None:
+        client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+        _collection = client.get_collection(COLLECTION_NAME)
+    return _collection
 
 
 def _get_embedder():
-    from sentence_transformers import SentenceTransformer
-    return SentenceTransformer(
-        "sentence-transformers/all-MiniLM-L6-v2", device="cpu"
-    )
+    global _embedder
+    if _embedder is None:
+        from sentence_transformers import SentenceTransformer
+        _embedder = SentenceTransformer(
+            "sentence-transformers/all-MiniLM-L6-v2", device="cpu"
+        )
+    return _embedder
 
 
 def _l2_to_score(distance: float) -> float:

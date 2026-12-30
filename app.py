@@ -11,11 +11,18 @@ from pydantic import BaseModel
 
 from router import classify_intent
 from build_catalog import search_catalog
-from rag_answer import answer_from_docs
+from rag_answer import answer_from_docs, _get_embedder, _get_collection
 
 load_dotenv()
 
 app = FastAPI(title="sahayak")
+
+
+@app.on_event("startup")
+def warm_caches():
+    """Pre-load heavy models at startup to avoid timeout on first request."""
+    _get_embedder()
+    _get_collection()
 
 app.add_middleware(
     CORSMiddleware,
