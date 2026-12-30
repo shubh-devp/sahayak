@@ -17,8 +17,8 @@ PDF_DIR = BASE_DIR / "data" / "pdfs"
 CHROMA_DIR = BASE_DIR / "data" / "chroma"
 
 COLLECTION_NAME = "sahayak_docs"
-CHUNK_SIZE = 1500
-CHUNK_OVERLAP = 150
+CHUNK_SIZE = 3000
+CHUNK_OVERLAP = 200
 
 
 def extract_text_pdf(path):

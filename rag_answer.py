@@ -13,7 +13,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent
 CHROMA_DIR = BASE_DIR / "data" / "chroma"
 COLLECTION_NAME = "sahayak_docs"
-N_RESULTS = 5
+N_RESULTS = 3
 CONFIDENCE_THRESHOLD = 0.3
 
 # Cache heavy objects at module level so they load once at startup
