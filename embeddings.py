@@ -1,5 +1,6 @@
 """Reads PDFs/text files, chunks them, computes embeddings, stores in ChromaDB."""
 
+import gc
 import os
 import uuid
 import time
@@ -102,7 +103,7 @@ def build_index(model):
     for source, text in docs:
         chunks = splitter.split_text(text)
         if not chunks:
-            print(f"  {source:55s} \u2192 0 chunks (skipped)")
+            print(f"  {source:55s} → 0 chunks (skipped)")
             continue
 
         # Embed this document's chunks immediately
@@ -113,7 +114,7 @@ def build_index(model):
         # Store immediately — frees embedding memory
         collection.add(ids=ids, embeddings=embeddings, documents=chunks, metadatas=metadatas)
         total_chunks += len(chunks)
-        print(f"  {source:55s} \u2192 {len(chunks):3d} chunks  (total: {total_chunks})")
+        print(f"  {source:55s} → {len(chunks):3d} chunks  (total: {total_chunks})")
 
     elapsed = time.time() - t_start
     count = collection.count()
@@ -126,6 +127,7 @@ def main():
     print("--- Loading embedding model (all-MiniLM-L6-v2, half precision) ---")
     model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
     model.half()  # float16 — halves memory usage
+    gc.collect()  # free float32 memory immediately
     build_index(model)
 
 

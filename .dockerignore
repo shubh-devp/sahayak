@@ -5,7 +5,6 @@ __pycache__/
 *.pyc
 *.md
 chroma_db/
-data/chroma/
 data/test_set/
 data/metadata/
 evaluate.py

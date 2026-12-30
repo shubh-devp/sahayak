@@ -32,12 +32,6 @@ def _get_collection():
     return _collection
 
 
-def reset_collection_cache():
-    """Force re-fetch on next call — used after background index build."""
-    global _collection
-    _collection = None
-
-
 def _get_embedder():
     global _embedder
     if _embedder is None:

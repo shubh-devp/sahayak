@@ -1,9 +1,7 @@
 """FastAPI application serving /ask, /logs, /health endpoints."""
 
-import threading
 import time
 from datetime import datetime
-from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
@@ -13,13 +11,11 @@ from pydantic import BaseModel
 
 from router import classify_intent
 from build_catalog import search_catalog
-from rag_answer import answer_from_docs, _get_embedder, _get_collection, reset_collection_cache
+from rag_answer import answer_from_docs, _get_embedder, _get_collection
 
 load_dotenv()
 
 app = FastAPI(title="sahayak")
-
-_index_building = False
 
 app.add_middleware(
     CORSMiddleware,
@@ -34,37 +30,16 @@ request_log: list[dict] = []
 
 @app.on_event("startup")
 def warm_caches():
-    """Pre-load heavy models at startup and build index if missing."""
+    """Pre-load heavy models at startup and verify index exists."""
     _get_embedder()
-
-    # Check if index already exists
-    collection = _get_collection()
-    if collection is not None:
-        print("--- Index already exists, skipping build ---")
-        return
-
-    # Build index in background thread — only ONE model copy in ONE process
-    print("--- Starting background index build ---")
-    global _index_building
-    _index_building = True
-    thread = threading.Thread(target=_build_index, daemon=True)
-    thread.start()
-
-
-def _build_index():
-    """Build ChromaDB index from within the uvicorn process (no extra model)."""
-    global _index_building
     try:
-        from embeddings import build_index
-
-        model = _get_embedder()  # reuse cached model — zero extra memory
-        build_index(model=model)
-        reset_collection_cache()  # invalidate stale None cache so /ask queries the real index
-        print("--- Background index build complete ---")
+        collection = _get_collection()
+        if collection is None:
+            print("--- WARNING: ChromaDB collection not found at startup ---")
+        else:
+            print(f"--- ChromaDB collection ready ({collection.count()} chunks) ---")
     except Exception as e:
-        print(f"--- Background index build FAILED: {e} ---")
-    finally:
-        _index_building = False
+        print(f"--- WARNING: ChromaDB unavailable at startup: {e} ---")
 
 
 class AskRequest(BaseModel):
@@ -131,18 +106,13 @@ def get_logs():
 def health():
     return {
         "status": "ok",
-        "documents_indexed": 36,
-        "chunks_indexed": 60135,
         "total_requests_served": len(request_log),
     }
 
 
 @app.get("/status")
 def status():
-    return {
-        "index_building": _index_building,
-        "healthy": True,
-    }
+    return {"healthy": True}
 
 
 app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
