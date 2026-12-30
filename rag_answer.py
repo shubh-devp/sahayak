@@ -25,7 +25,10 @@ def _get_collection():
     global _collection
     if _collection is None:
         client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-        _collection = client.get_collection(COLLECTION_NAME)
+        try:
+            _collection = client.get_collection(COLLECTION_NAME)
+        except Exception:
+            return None
     return _collection
 
 
@@ -48,6 +51,8 @@ def retrieve_chunks(question: str, n: int = 3) -> list[dict]:
     """Query ChromaDB for the top-n most similar chunks."""
     embedder = _get_embedder()
     collection = _get_collection()
+    if collection is None:
+        return []
 
     q_emb = embedder.encode([question]).tolist()
     results = collection.query(

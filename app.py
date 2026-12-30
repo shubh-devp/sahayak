@@ -22,7 +22,10 @@ app = FastAPI(title="sahayak")
 def warm_caches():
     """Pre-load heavy models at startup to avoid timeout on first request."""
     _get_embedder()
-    _get_collection()
+    try:
+        _get_collection()
+    except Exception:
+        pass  # Collection may not exist yet (index still building)
 
 app.add_middleware(
     CORSMiddleware,
