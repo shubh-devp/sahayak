@@ -81,53 +81,46 @@ def main():
     docs = collect_documents()
     print(f"\nTotal source files with content: {len(docs)}")
 
-    print("\n--- Chunking text ---")
+    print("\n--- Loading embedding model (all-MiniLM-L6-v2) ---")
+    model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+
+    print(f"\n--- Opening ChromaDB ({COLLECTION_NAME}) ---")
+    client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+    # Drop and rebuild collection to avoid duplicates
+    try:
+        client.delete_collection(COLLECTION_NAME)
+    except Exception:
+        pass
+    collection = client.get_or_create_collection(name=COLLECTION_NAME)
+
+    print("\n--- Chunking, embedding & storing one document at a time ---")
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=CHUNK_SIZE,
         chunk_overlap=CHUNK_OVERLAP,
         separators=["\n\n", "\n", ".", " ", ""],
     )
 
-    all_chunks = []
-    all_sources = []
+    total_chunks = 0
+    t_start = time.time()
     for source, text in docs:
         chunks = splitter.split_text(text)
-        all_chunks.extend(chunks)
-        all_sources.extend([source] * len(chunks))
-        print(f"  {source:55s} \u2192 {len(chunks):3d} chunks")
+        if not chunks:
+            print(f"  {source:55s} \u2192 0 chunks (skipped)")
+            continue
 
-    total = len(all_chunks)
-    print(f"\nTotal chunks: {total}")
+        # Embed this document's chunks immediately
+        embeddings = model.encode(chunks, show_progress_bar=False).tolist()
+        ids = [str(uuid.uuid4()) for _ in chunks]
+        metadatas = [{"source": source} for _ in chunks]
 
-    print("\n--- Loading embedding model (all-MiniLM-L6-v2) ---")
-    t0 = time.time()
-    model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+        # Store immediately — frees embedding memory
+        collection.add(ids=ids, embeddings=embeddings, documents=chunks, metadatas=metadatas)
+        total_chunks += len(chunks)
+        print(f"  {source:55s} \u2192 {len(chunks):3d} chunks  (total: {total_chunks})")
 
-    print("--- Computing embeddings ---")
-    embeddings = model.encode(all_chunks, show_progress_bar=True).tolist()
-    elapsed = time.time() - t0
-    print(f"  Embedded {total} chunks in {elapsed:.0f}s ({total/elapsed:.0f} chunks/s)")
-
-    print(f"--- Storing in ChromaDB ({COLLECTION_NAME}) ---")
-    client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-    collection = client.get_or_create_collection(name=COLLECTION_NAME)
-
-    ids = [str(uuid.uuid4()) for _ in range(total)]
-    metadatas = [{"source": s} for s in all_sources]
-
-    batch_size = 1000
-    for i in range(0, total, batch_size):
-        end = min(i + batch_size, total)
-        collection.add(
-            ids=ids[i:end],
-            embeddings=embeddings[i:end],
-            documents=all_chunks[i:end],
-            metadatas=metadatas[i:end],
-        )
-        print(f"    Inserted {end}/{total}")
-
+    elapsed = time.time() - t_start
     count = collection.count()
-    print(f"\nDone. '{COLLECTION_NAME}' saved to {CHROMA_DIR}")
+    print(f"\nDone in {elapsed:.0f}s. '{COLLECTION_NAME}' saved to {CHROMA_DIR}")
     print(f"ChromaDB reports {count} chunks.")
 
 
