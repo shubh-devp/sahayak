@@ -71,6 +71,7 @@ def ask(req: AskRequest):
                 "answer": "I could not find this in the available documents.",
                 "route": "document",
                 "refused": True,
+                "reason": doc_result.get("reason", "unknown"),
             }
             ans_preview = result["answer"][:100]
         else:
