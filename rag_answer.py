@@ -3,6 +3,8 @@
 import os
 from pathlib import Path
 
+import numpy as np
+import onnxruntime as ort
 from dotenv import load_dotenv
 import chromadb
 
@@ -12,6 +14,7 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
 CHROMA_DIR = BASE_DIR / "data" / "chroma"
+ONNX_DIR = BASE_DIR / "data" / "onnx_model"
 COLLECTION_NAME = "sahayak_docs"
 N_RESULTS = 3
 CONFIDENCE_THRESHOLD = 0.3
@@ -35,14 +38,56 @@ def _get_collection():
 def _get_embedder():
     global _embedder
     if _embedder is None:
-        from sentence_transformers import SentenceTransformer
-        import torch
-        _embedder = SentenceTransformer(
-            "sentence-transformers/paraphrase-MiniLM-L3-v2",
-            device="cpu",
-            model_kwargs={"torch_dtype": torch.float16},
-        )
+        from transformers import AutoTokenizer
+        _embedder = {
+            "session": ort.InferenceSession(
+                str(ONNX_DIR / "model.onnx"),
+                providers=["CPUExecutionProvider"],
+            ),
+            "tokenizer": AutoTokenizer.from_pretrained(str(ONNX_DIR)),
+        }
     return _embedder
+
+
+def _mean_pooling(last_hidden_state: np.ndarray, attention_mask: np.ndarray) -> np.ndarray:
+    """Mean pooling — average non-padded token vectors."""
+    mask = np.expand_dims(attention_mask, axis=-1).astype(np.float32)
+    summed = np.sum(last_hidden_state * mask, axis=1)
+    counts = np.clip(np.sum(mask, axis=1), a_min=1e-9, a_max=None)
+    return summed / counts
+
+
+def _l2_normalize(embedding: np.ndarray) -> np.ndarray:
+    """L2-normalize the embedding vector."""
+    norm = np.linalg.norm(embedding, axis=-1, keepdims=True)
+    return embedding / np.clip(norm, a_min=1e-12, a_max=None)
+
+
+def _encode(question: str) -> list[list[float]]:
+    """Encode a question into a normalized embedding via ONNX Runtime."""
+    embedder = _get_embedder()
+    tokenizer = embedder["tokenizer"]
+    session = embedder["session"]
+
+    encoded = tokenizer(
+        [question],
+        padding=True,
+        truncation=True,
+        max_length=512,
+        return_tensors="np",
+    )
+
+    last_hidden_state = session.run(
+        ["last_hidden_state"],
+        {
+            "input_ids": encoded["input_ids"].astype(np.int64),
+            "attention_mask": encoded["attention_mask"].astype(np.int64),
+        },
+    )[0]
+
+    pooled = _mean_pooling(last_hidden_state, encoded["attention_mask"])
+    normalized = _l2_normalize(pooled)
+    return normalized.tolist()
 
 
 def _l2_to_score(distance: float) -> float:
@@ -52,12 +97,11 @@ def _l2_to_score(distance: float) -> float:
 
 def retrieve_chunks(question: str, n: int = 3) -> list[dict]:
     """Query ChromaDB for the top-n most similar chunks."""
-    embedder = _get_embedder()
     collection = _get_collection()
     if collection is None:
         return []
 
-    q_emb = embedder.encode([question]).tolist()
+    q_emb = _encode(question)
     results = collection.query(
         query_embeddings=q_emb,
         n_results=n,
