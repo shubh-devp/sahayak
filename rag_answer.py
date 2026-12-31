@@ -17,7 +17,7 @@ CHROMA_DIR = BASE_DIR / "data" / "chroma"
 ONNX_DIR = BASE_DIR / "data" / "onnx_model"
 COLLECTION_NAME = "sahayak_docs"
 N_RESULTS = 3
-CONFIDENCE_THRESHOLD = 0.45
+CONFIDENCE_THRESHOLD = 0.35
 ANSWER_PROMPT_TEMPLATE = (
     "Answer only from the context. If the answer isn't there, say you cannot find it.\n\n"
     "Context:\n{context}\n\n"
