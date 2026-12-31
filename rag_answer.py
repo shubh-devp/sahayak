@@ -143,6 +143,7 @@ def answer_from_docs(question: str) -> dict:
             "answer": None,
             "refused": True,
             "reason": "low_confidence",
+            "top_score": round(top_score, 4),
         }
 
     context = "\n\n---\n\n".join(

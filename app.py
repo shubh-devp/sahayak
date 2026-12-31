@@ -72,6 +72,7 @@ def ask(req: AskRequest):
                 "route": "document",
                 "refused": True,
                 "reason": doc_result.get("reason", "unknown"),
+                "top_score": doc_result.get("top_score"),
             }
             ans_preview = result["answer"][:100]
         else:
