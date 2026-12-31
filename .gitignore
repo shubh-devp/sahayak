@@ -1,6 +1,5 @@
 .env
 __pycache__/
 *.pyc
-data/chroma/
 data/metadata/
 chroma_db/
