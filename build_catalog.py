@@ -60,36 +60,43 @@ def build_csv():
     print(f"catalog.csv written with {len(CATALOG)} rows at {CSV_PATH}")
 
 
+STOP_WORDS = {"the", "a", "an", "is", "are", "was", "were", "be", "been",
+               "has", "have", "had", "do", "does", "did", "will", "would",
+               "can", "could", "shall", "should", "may", "might", "must",
+               "of", "in", "on", "at", "by", "for", "with", "to", "from",
+               "and", "or", "but", "not", "no", "any", "all", "some",
+               "book", "books", "about", "there", "our", "we", "it", "its",
+               "you", "your", "they", "them", "their", "me", "my", "i"}
+
+
 def search_catalog(query):
     """
-    Search title and author columns using case-insensitive substring match.
+    Search title and author columns using whole-word matching.
 
-    Checks full query, individual words, and word-pair subsequences against
-    title/author.  Handles abbreviations like "origin of species" → matching
-    "On the Origin of Species".
-    Returns up to 3 formatted result strings.
+    Strips stop words, then checks each query word as a whole-word match
+    against title/author.  Returns up to 3 formatted result strings.
     """
     scored = []
     q = query.lower()
-    words = [w.strip("?:!.,;\"'()[]-") for w in q.split() if len(w) > 2]
+    words = [w.strip("?:!.,;\"'()[]-") for w in q.split()
+             if len(w) > 1 and w.lower() not in STOP_WORDS]
+    if not words:
+        words = [w.strip("?:!.,;\"'()[]-") for w in q.split() if len(w) > 1]
+
     for title, author, year, shelf, copies, fname in CATALOG:
-        t = title.lower()
-        a = author.lower()
-        # Exact substring match of whole query in title/author
-        if q in t or q in a:
-            scored.append((99, title, author, year, shelf, copies))
-            continue
-        # Count how many query words appear in title or author
-        word_matches = sum(1 for w in words if w in t or w in a)
+        t_words = set(title.lower().split())
+        a_words = set(author.lower().split())
+        all_words = t_words | a_words
+
+        # Count whole-word matches (not substrings)
+        word_matches = sum(1 for w in words if w in all_words)
+
+        # Bonus for exact query-as-substring in title/author
+        if q in title.lower() or q in author.lower():
+            word_matches += 5
+
         if word_matches:
             scored.append((word_matches, title, author, year, shelf, copies))
-            continue
-        # Check word-pair subsequences: e.g. "origin" + "species" both in title
-        # without requiring consecutive adjacency
-        if len(words) >= 2:
-            pair_matches = sum(1 for w in words for tw in t.split() if w == tw)
-            if pair_matches >= len(words) * 0.5:
-                scored.append((int(pair_matches), title, author, year, shelf, copies))
 
     scored.sort(key=lambda x: x[0], reverse=True)
     results = []

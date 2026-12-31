@@ -2,6 +2,5 @@
 __pycache__/
 *.pyc
 data/chroma/
-data/test_set/
 data/metadata/
 chroma_db/

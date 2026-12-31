@@ -17,7 +17,12 @@ CHROMA_DIR = BASE_DIR / "data" / "chroma"
 ONNX_DIR = BASE_DIR / "data" / "onnx_model"
 COLLECTION_NAME = "sahayak_docs"
 N_RESULTS = 3
-CONFIDENCE_THRESHOLD = 0.3
+CONFIDENCE_THRESHOLD = 0.55
+ANSWER_PROMPT_TEMPLATE = (
+    "Answer only from the context. If the answer isn't there, say you cannot find it.\n\n"
+    "Context:\n{context}\n\n"
+    "Question: {question}"
+)
 
 # Cache heavy objects at module level so they load once at startup
 _collection = None
@@ -146,10 +151,7 @@ def answer_from_docs(question: str) -> dict:
     sources = list({c["source"] for c in chunks})
 
     prompt = (
-        "Answer the question using the provided context when it is relevant. "
-        "You may also draw on your general knowledge to give a complete answer. "
-        "If you are genuinely unsure or the context contradicts your knowledge, "
-        'say "I cannot find this in the available documents."\n\n'
+        "Answer only from the context. If the answer isn't there, say you cannot find it.\n\n"
         f"Context:\n{context}\n\n"
         f"Question: {question}"
     )

@@ -1,0 +1,812 @@
+[
+  {
+    "id": 2,
+    "question": "Who is the author of On the Origin of Species?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Charles Darwin",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 3,
+    "question": "When was the first edition published?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "1859",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 4,
+    "question": "Which edition of the ebook in the Project Gutenberg collection is considered the definitive edition?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "1872, Sixth Edition",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 6,
+    "question": "List the professional societies of which Charles Darwin was a fellow according to the text.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Fellow of the Royal, Geological, Linnaean, etc. Societies",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 7,
+    "question": "Compare the publication years of the first and second editions listed in the collection guide.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "First edition 1859 (file 1228), Second edition 1860 (file 22764)",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 8,
+    "question": "Explain how events in the material world are brought about, according to the quotation by W. Whewell.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Events are brought about by the establishment of general laws, not by insulated interpositions of Divine power",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 11,
+    "question": "What kind of permission does Google grant regarding the tables and figures in this paper?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Google grants permission to reproduce tables and figures for journalistic or scholarly works",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 12,
+    "question": "What are dominant sequence transduction models traditionally based on?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Complex recurrent or convolutional neural networks with an encoder and decoder",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 13,
+    "question": "Explain the core architecture of the newly proposed Transformer model based on the abstract.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "A network based solely on attention mechanisms, dispensing with recurrence and convolutions entirely",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 14,
+    "question": "What BLEU score did the Transformer model achieve on the WMT 2014 English-to-German translation task?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "28.4 BLEU, improving over existing best results by over 2 BLEU",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 15,
+    "question": "How long and on how many GPUs was the model trained to establish the state-of-the-art BLEU score on the English-to-French translation task?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "3.5 days on eight GPUs",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 16,
+    "question": "What task was successfully applied to show that the Transformer generalizes well beyond translation?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "English constituency parsing (both with large and limited training data)",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 17,
+    "question": "Who proposed replacing RNNs with self-attention and started the effort to evaluate this idea?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Jakob (Jakob Uszkoreit)",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 19,
+    "question": "Compare the contributions of Ashish and Illia versus Llion in the development phase.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Ashish and Illia designed and implemented the first Transformer; Llion experimented with novel variants and was responsible for initial codebase and visualizations",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 20,
+    "question": "What types of neural networks are specifically mentioned as being part of recurrent neural networks in the introduction?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "RNNs, LSTMs, and gated recurrent neural networks (GRUs)",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 21,
+    "question": "What class of models are diffusion probabilistic models inspired by, according to the abstract?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Latent variable models inspired by considerations from nonequilibrium thermodynamics",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 23,
+    "question": "What progressive feature do these models naturally admit that can be interpreted as a generalization of autoregressive decoding?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "A progressive lossy decompression scheme",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 24,
+    "question": "What Inception score and FID score were obtained on the unconditional CIFAR10 dataset?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Inception score of 9.46 and a state-of-the-art FID score of 3.17",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 25,
+    "question": "Compare the sample quality obtained on 256x256 LSUN with existing models mentioned in the abstract.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Sample quality similar to ProgressiveGAN",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 26,
+    "question": "Who are the authors of the document and what university are they affiliated with?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Jonathan Ho, Ajay Jain, and Pieter Abbeel \u2014 all at UC Berkeley",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 28,
+    "question": "Name several types of deep generative models that have recently exhibited high quality samples in a wide variety of data modalities, as listed in the introduction.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "GANs, autoregressive models, flows, and VAEs",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 29,
+    "question": "Explain what kinds of samples have been synthesized by generative adversarial networks, autoregressive models, flows, and variational autoencoders.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Striking image and audio samples",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 30,
+    "question": "What modeling approaches have produced images comparable to those of GANs, alongside the other generative models?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Energy-based modeling and score matching",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 32,
+    "question": "Explain the subtitle or alternative title of the book.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "How to Think Like a Computer Scientist",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 33,
+    "question": "What edition and version of the book is described in the excerpt?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "2nd Edition, Version 2.4.1",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 34,
+    "question": "Compare the availability status of the current excerpt's edition with another edition mentioned in the text.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "The third edition is available at thinkpython.com",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 35,
+    "question": "Where can someone find the third edition of the book according to the text?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "thinkpython.com",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 38,
+    "question": "In what city and state is the publisher located?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Needham, Massachusetts",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 39,
+    "question": "What is the complete name of the publishing entity found at the end of the excerpt?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Green Tea Press, Needham, Massachusetts",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 40,
+    "question": "What version number is associated with the 2nd Edition of the book?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "2.4.1",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 41,
+    "question": "What is the title and year of the eBook mentioned in the document?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Narrative of a Voyage to Senegal in 1816",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 42,
+    "question": "Who are the authors of the Narrative of a Voyage to Senegal in 1816?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Jean Baptiste Henri Savigny and Alexandre Correard",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 43,
+    "question": "Who produced the eBook file from images made available by gallica?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Robert Connal, Piotr Przemyslaw Karwasz and PG Distributed Proofreaders",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 44,
+    "question": "How many persons were originally embarked upon the raft, and how many remained alive thirteen days later?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "150 embarked, only 15 remained alive after thirteen days",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 45,
+    "question": "Explain what life constituted for the fifteen survivors when they were miraculously saved.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Life constituted their sole possession, being literally stripped of everything",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 46,
+    "question": "What did benevolent individuals in Paris recently open for the relief of the survivors?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "A subscription for their relief",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 47,
+    "question": "Who will feel great pleasure in becoming the medium for transmitting subscriptions from this country to the unfortunate sufferers?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Mr. Colburn",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 48,
+    "question": "By whose order was the voyage to Senegal undertaken?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "By order of the French Government",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 49,
+    "question": "What are some of the key events and locations comprised in the narrative following the shipwreck of the Medusa?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Sufferings of the crew on the raft, in the Desert of Zaara, at St. Louis, and at the Camp of Daccard",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 50,
+    "question": "Compare the main authors of the narrative with the individuals who provided illustrations and notes by identifying who contributed the notes and who authored the book.",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Authored by J.B. Henry Savigny and Alexander Correard, illustrated with notes by M. Bredif",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 51,
+    "question": "Tell me about Faraday's experiments",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Faraday conducted experiments on electromagnetic induction showing electricity could be induced by changing magnetic fields",
+    "source_pdf": "gutenberg/faraday_experimental_researches.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 52,
+    "question": "Do we have Einstein book?",
+    "type": "catalog",
+    "is_answerable": true,
+    "correct_answer": "Yes, Relativity: The Special and General Theory by Albert Einstein (1916). Shelf: A03. 2 copies available.",
+    "source_pdf": null,
+    "expected_route": "catalog"
+  },
+  {
+    "id": 53,
+    "question": "Explain deep learning",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Deep learning uses neural networks with many layers; the collection contains papers on transformers, ResNets, GPT-3, and diffusion models that are examples of deep learning",
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 54,
+    "question": "How does a transformer step up or step down voltage?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 55,
+    "question": "What is the difference between a process and a thread?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 56,
+    "question": "Why do we need eigenvalues in linear algebra?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 57,
+    "question": "How does TCP guarantee packet delivery?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 58,
+    "question": "What are Maxwell's equations?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Faraday's experimental researches on electromagnetic induction form the empirical foundation that Maxwell later formalized into equations",
+    "source_pdf": "gutenberg/faraday_experimental_researches.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 59,
+    "question": "Explain Big O notation with simple examples",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 60,
+    "question": "Which books cover quantum mechanics?",
+    "type": "catalog",
+    "is_answerable": true,
+    "correct_answer": "No book in the collection specifically covers quantum mechanics as a primary topic. The closest is Six Easy Pieces by Richard Feynman (A15), which touches on some quantum ideas, but no dedicated quantum mechanics textbook.",
+    "source_pdf": null,
+    "expected_route": "catalog"
+  },
+  {
+    "id": 61,
+    "question": "What is gradient descent and how does it find the minimum?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Gradient descent is used in training neural networks; ResNet, DDPM, and GPT-3 papers discuss optimization procedures that rely on gradient-based learning",
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 62,
+    "question": "How do semiconductors work?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 63,
+    "question": "Difference between TCP and UDP",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 64,
+    "question": "What is the Central Limit Theorem?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Central Limit Theorem is covered in Think Stats where it discusses how the sampling distribution of the mean approaches normality as sample size increases",
+    "source_pdf": "textbooks/Think_Stats_2e.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 65,
+    "question": "How does virtual memory work in an operating system?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 66,
+    "question": "Explain entropy in thermodynamics",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Shannon's A Mathematical Theory of Communication introduces entropy as a measure of information, but thermodynamics entropy specifically is not covered in the collection",
+    "source_pdf": "gutenberg/shannon_mathematical_theory.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 67,
+    "question": "What is dynamic programming?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 68,
+    "question": "How do you solve first-order differential equations?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 69,
+    "question": "Is there anything on computer architecture or assembly?",
+    "type": "catalog",
+    "is_answerable": true,
+    "correct_answer": "No, the collection does not contain any books on computer architecture or assembly language. The closest is Think Python (C01) which covers general programming concepts.",
+    "source_pdf": null,
+    "expected_route": "catalog"
+  },
+  {
+    "id": 70,
+    "question": "What is the halting problem?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Turing's 'Computing Machinery and Intelligence' discusses computability and the limitations of machines, closely related to the halting problem concept",
+    "source_pdf": "gutenberg/turing_computing_machinery.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 71,
+    "question": "How does backpropagation train a neural network?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Backpropagation is used to train neural networks by computing gradients; the GPT-3 and ResNet papers discuss training large-scale neural networks that rely on backpropagation",
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 72,
+    "question": "Explain Bernoullis principle",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 73,
+    "question": "What are ACID properties in databases?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 74,
+    "question": "How does public-key cryptography work?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 75,
+    "question": "What is the difference between AC and DC motors?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 76,
+    "question": "Explain Bayes theorem",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Bayes theorem updates probability estimates based on new evidence; the collection contains Think Bayes which covers Bayesian statistics in Python",
+    "source_pdf": "textbooks/Think_Bayes_2e.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 77,
+    "question": "How do hash tables handle collisions?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 78,
+    "question": "What is wave-particle duality?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Huygens' Treatise on Light discusses the wave theory of light; Newton's Opticks discusses the particle theory. The duality is not explicitly covered but both perspectives exist in the collection.",
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 79,
+    "question": "Do any of these books talk about compilers?",
+    "type": "catalog",
+    "is_answerable": true,
+    "correct_answer": "No, the collection does not contain any books on compilers. The closest is Think Python (C01) which covers general programming.",
+    "source_pdf": null,
+    "expected_route": "catalog"
+  },
+  {
+    "id": 80,
+    "question": "What is a Laplace transform used for?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 81,
+    "question": "How does garbage collection work in Java or Python?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 82,
+    "question": "Explain special relativity in simple terms",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Einstein's Relativity: The Special and General Theory explains special relativity, including the constancy of light speed and relativity of simultaneity",
+    "source_pdf": "gutenberg/einstein_relativity.txt",
+    "expected_route": "document"
+  },
+  {
+    "id": 83,
+    "question": "What is Dijkstra's shortest path algorithm?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 84,
+    "question": "Difference between B-trees and binary search trees",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 85,
+    "question": "How do lasers work?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 86,
+    "question": "What is singular value decomposition?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 87,
+    "question": "Explain deadlock and how to prevent it",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 88,
+    "question": "What is the Carnot cycle?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 89,
+    "question": "Are there books on discrete mathematics?",
+    "type": "catalog",
+    "is_answerable": true,
+    "correct_answer": "No, the collection does not contain any books on discrete mathematics.",
+    "source_pdf": null,
+    "expected_route": "catalog"
+  },
+  {
+    "id": 90,
+    "question": "How does DNS resolve a domain name?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 91,
+    "question": "What is overfitting in machine learning?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Overfitting is when a model learns training data too well and fails to generalize; GPT-3 discusses few-shot learning which relates to generalization, and ResNet discusses regularization through residual connections",
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 92,
+    "question": "Explain Hooke's law and stress-strain curves",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 93,
+    "question": "How does a CPU pipeline instructions?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 94,
+    "question": "What is a Fourier series?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "Fourier analysis is not directly covered in any single document, but Shannon's mathematical theory of communication discusses frequency domain analysis related to signal representation",
+    "source_pdf": "gutenberg/shannon_mathematical_theory.pdf",
+    "expected_route": "document"
+  },
+  {
+    "id": 95,
+    "question": "Difference between SQL and NoSQL databases",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 96,
+    "question": "How does magnetic levitation work?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 97,
+    "question": "What is the P vs NP problem?",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 98,
+    "question": "Explain Taylor series expansion",
+    "type": "document",
+    "is_answerable": false,
+    "correct_answer": null,
+    "source_pdf": null,
+    "expected_route": "document"
+  },
+  {
+    "id": 99,
+    "question": "Do we have Feynman lectures in the database?",
+    "type": "catalog",
+    "is_answerable": true,
+    "correct_answer": "Yes, Six Easy Pieces by Richard Feynman (1963). Shelf: A15. 3 copies available.",
+    "source_pdf": null,
+    "expected_route": "catalog"
+  },
+  {
+    "id": 100,
+    "question": "How do convolutional neural networks recognize images?",
+    "type": "document",
+    "is_answerable": true,
+    "correct_answer": "CNNs use convolutional layers to detect hierarchical features; ResNet discusses deep residual learning for image recognition using convolutional architectures",
+    "source_pdf": "arxiv/ResNet_Deep_Residual_Learning.pdf",
+    "expected_route": "document"
+  }
+]

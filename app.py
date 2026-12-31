@@ -50,7 +50,6 @@ def ask(req: AskRequest):
     t0 = time.time()
     question = req.question
     intent = classify_intent(question)
-    latency = round(time.time() - t0, 3)
 
     if intent == "catalog":
         answer = search_catalog(question)
@@ -83,6 +82,7 @@ def ask(req: AskRequest):
             }
             ans_preview = doc_result.get("answer", "")[:100]
 
+    latency = round(time.time() - t0, 3)
     request_log.append(
         {
             "timestamp": datetime.now().isoformat(),
@@ -94,11 +94,6 @@ def ask(req: AskRequest):
     )
 
     return result
-
-
-@app.get("/logs")
-def get_logs():
-    return request_log
 
 
 @app.get("/health")

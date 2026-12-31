@@ -29,21 +29,21 @@ Two separate search paths:
 
 **Catalog** — exact keyword match against a CSV of book metadata (title, author, year, shelf location). Good for "do we have a book by X" type questions.
 
-**Documents** — semantic search over ~60K text chunks from ~40 books and papers. Uses sentence embeddings (all-MiniLM-L6-v2) to find relevant passages, then passes them to Gemini to generate an answer. If the search doesn't find anything relevant enough, it says so instead of making something up.
+**Documents** — semantic search over text chunks from ~40 books and papers. Uses sentence embeddings (paraphrase-MiniLM-L3-v2) to find relevant passages, then passes them to Gemini to generate an answer. If the search doesn't find anything relevant enough, it says so instead of making something up.
 
 A simple intent classifier decides which path to use based on the question phrasing.
 
 ## Project layout
 
 ```
-app.py               — FastAPI server (endpoints: /ask, /logs, /health)
+app.py               — FastAPI server (endpoints: /ask, /health)
 router.py            — classifies questions as catalog or document
 rag_answer.py        — search + Gemini answer pipeline
 build_catalog.py     — catalog lookup against catalog.csv
 embeddings.py        — reads PDFs/texts, chunks them, stores embeddings in ChromaDB
 database.py          — PostgreSQL setup (optional, not used by the main app)
 frontend/index.html  — single-page chat UI
-data/chroma/         — pre-built search index (~60K chunks)
+data/chroma/         — pre-built search index
 catalog.csv          — 36 books with shelf locations
 ```
 
@@ -51,9 +51,7 @@ catalog.csv          — 36 books with shelf locations
 
 `POST /ask` — send `{"question": "..."}`, get back an answer, route (catalog or document), and optional sources.
 
-`GET /logs` — request history for the current session.
-
-`GET /health` — server status and index size.
+`GET /health` — server status and request count.
 
 ## Environment variables
 

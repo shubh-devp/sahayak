@@ -1,0 +1,352 @@
+[
+  {
+    "id": 1,
+    "question": "What is the full title of the eBook?",
+    "answer": "On the Origin of Species By Means of Natural Selection",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "source_paragraph": 1
+  },
+  {
+    "id": 2,
+    "question": "Who is the author of On the Origin of Species?",
+    "answer": "Charles Darwin, M.A.",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "source_paragraph": 3
+  },
+  {
+    "id": 3,
+    "question": "When was the first edition published?",
+    "answer": "1859",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "source_paragraph": 2
+  },
+  {
+    "id": 4,
+    "question": "Which edition of the ebook in the Project Gutenberg collection is considered the definitive edition?",
+    "answer": "1872, Sixth Edition, considered the definitive edition.",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "source_paragraph": 2
+  },
+  {
+    "id": 5,
+    "question": "What is the subtitle or alternative description provided for the work?",
+    "answer": "OR THE PRESERVATION OF FAVOURED RACES IN THE STRUGGLE FOR LIFE.",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "source_paragraph": 3
+  },
+  {
+    "id": 6,
+    "question": "List the professional societies of which Charles Darwin was a fellow according to the text.",
+    "answer": "Fellow Of The Royal, Geological, Linn\u00e6an, Etc., Societies;",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "source_paragraph": 3
+  },
+  {
+    "id": 7,
+    "question": "Compare the publication years of the first and second editions listed in the collection guide.",
+    "answer": "The first edition is from 1859 (file number 1228) and the second edition is from 1860 (file number 22764).",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "source_paragraph": 2
+  },
+  {
+    "id": 8,
+    "question": "Explain how events in the material world are brought about, according to the quotation by W. Whewell.",
+    "answer": "...events are brought about not by insulated interpositions of Divine power, exerted in each particular case, but by the establishment of general laws.",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "source_paragraph": 3
+  },
+  {
+    "id": 9,
+    "question": "What is the subject of Chapter 1 according to the table of contents?",
+    "answer": "VARIATION UNDER DOMESTICATION.",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "source_paragraph": 4
+  },
+  {
+    "id": 10,
+    "question": "What is the subject of Chapter 4 according to the table of contents?",
+    "answer": "NATURAL SELECTION.",
+    "source_pdf": "gutenberg/darwin_origin_of_species.txt",
+    "source_paragraph": 4
+  },
+  {
+    "id": 11,
+    "question": "What kind of permission does Google grant regarding the tables and figures in this paper?",
+    "answer": "Google hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic or scholarly works.",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "source_paragraph": 1
+  },
+  {
+    "id": 12,
+    "question": "What are dominant sequence transduction models traditionally based on?",
+    "answer": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder.",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "source_paragraph": 2
+  },
+  {
+    "id": 13,
+    "question": "Explain the core architecture of the newly proposed Transformer model based on the abstract.",
+    "answer": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "source_paragraph": 2
+  },
+  {
+    "id": 14,
+    "question": "What BLEU score did the Transformer model achieve on the WMT 2014 English-to-German translation task?",
+    "answer": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "source_paragraph": 2
+  },
+  {
+    "id": 15,
+    "question": "How long and on how many GPUs was the model trained to establish the state-of-the-art BLEU score on the English-to-French translation task?",
+    "answer": "...after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "source_paragraph": 2
+  },
+  {
+    "id": 16,
+    "question": "What task was successfully applied to show that the Transformer generalizes well beyond translation?",
+    "answer": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "source_paragraph": 2
+  },
+  {
+    "id": 17,
+    "question": "Who proposed replacing RNNs with self-attention and started the effort to evaluate this idea?",
+    "answer": "Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "source_paragraph": 3
+  },
+  {
+    "id": 18,
+    "question": "What specific components did Noam propose for the model?",
+    "answer": "Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail.",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "source_paragraph": 3
+  },
+  {
+    "id": 19,
+    "question": "Compare the contributions of Ashish and Illia versus Llion in the development phase.",
+    "answer": "Ashish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations.",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "source_paragraph": 3
+  },
+  {
+    "id": 20,
+    "question": "What types of neural networks are specifically mentioned as being part of recurrent neural networks in the introduction?",
+    "answer": "Recurrent neural networks, long short-term memory [ 13] and gated recurrent [ 7] neural networks in particular, have been firmly es",
+    "source_pdf": "arxiv/Attention_Is_All_You_Need.pdf",
+    "source_paragraph": 5
+  },
+  {
+    "id": 21,
+    "question": "What class of models are diffusion probabilistic models inspired by, according to the abstract?",
+    "answer": "diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics.",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "source_paragraph": "Abstract"
+  },
+  {
+    "id": 22,
+    "question": "How are the best results obtained in this paper regarding the model's training?",
+    "answer": "Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion probabilistic models and denoising score matching with Langevin dynamics",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "source_paragraph": "Abstract"
+  },
+  {
+    "id": 23,
+    "question": "What progressive feature do these models naturally admit that can be interpreted as a generalization of autoregressive decoding?",
+    "answer": "a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding.",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "source_paragraph": "Abstract"
+  },
+  {
+    "id": 24,
+    "question": "What Inception score and FID score were obtained on the unconditional CIFAR10 dataset?",
+    "answer": "we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "source_paragraph": "Abstract"
+  },
+  {
+    "id": 25,
+    "question": "Compare the sample quality obtained on 256x256 LSUN with existing models mentioned in the abstract.",
+    "answer": "On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN.",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "source_paragraph": "Abstract"
+  },
+  {
+    "id": 26,
+    "question": "Who are the authors of the document and what university are they affiliated with?",
+    "answer": "Jonathan Ho (UC Berkeley), Ajay Jain (UC Berkeley), and Pieter Abbeel (UC Berkeley).",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "source_paragraph": "Abstract"
+  },
+  {
+    "id": 27,
+    "question": "Where can the implementation of these models be found online?",
+    "answer": "Our implementation is available at https://github.com/hojonathanho/diffusion .",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "source_paragraph": "Abstract"
+  },
+  {
+    "id": 28,
+    "question": "Name several types of deep generative models that have recently exhibited high quality samples in a wide variety of data modalities, as listed in the introduction.",
+    "answer": "Generative adversarial networks (GANs), autoregressive models, flows, and variational autoencoders (VAEs)",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "source_paragraph": "1 Introduction"
+  },
+  {
+    "id": 29,
+    "question": "Explain what kinds of samples have been synthesized by generative adversarial networks, autoregressive models, flows, and variational autoencoders.",
+    "answer": "striking image and audio samples",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "source_paragraph": "1 Introduction"
+  },
+  {
+    "id": 30,
+    "question": "What modeling approaches have produced images comparable to those of GANs, alongside the other generative models?",
+    "answer": "energy-based modeling and score matching",
+    "source_pdf": "arxiv/Denoising_Diffusion_Probabilistic_Models.pdf",
+    "source_paragraph": "1 Introduction"
+  },
+  {
+    "id": 31,
+    "question": "What is the title of the book provided in the document excerpt?",
+    "answer": "Think Python",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "source_paragraph": 1
+  },
+  {
+    "id": 32,
+    "question": "Explain the subtitle or alternative title of the book.",
+    "answer": "How to Think Like a Computer Scientist",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "source_paragraph": 1
+  },
+  {
+    "id": 33,
+    "question": "What edition and version of the book is described in the excerpt?",
+    "answer": "2nd Edition, Version 2.4.1",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "source_paragraph": 2
+  },
+  {
+    "id": 34,
+    "question": "Compare the availability status of the current excerpt's edition with another edition mentioned in the text.",
+    "answer": "The third edition of Think Python is available at thinkpython.com",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "source_paragraph": 3
+  },
+  {
+    "id": 35,
+    "question": "Where can someone find the third edition of the book according to the text?",
+    "answer": "thinkpython.com",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "source_paragraph": 3
+  },
+  {
+    "id": 36,
+    "question": "What is the name of the author who wrote the book?",
+    "answer": "Allen Downey",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "source_paragraph": 7
+  },
+  {
+    "id": 37,
+    "question": "What press published the book?",
+    "answer": "Green Tea Press",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "source_paragraph": 8
+  },
+  {
+    "id": 38,
+    "question": "In what city and state is the publisher located?",
+    "answer": "Needham, Massachusetts",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "source_paragraph": 9
+  },
+  {
+    "id": 39,
+    "question": "What is the complete name of the publishing entity found at the end of the excerpt?",
+    "answer": "Green Tea Press\nNeedham, Massachusetts",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "source_paragraph": 8
+  },
+  {
+    "id": 40,
+    "question": "What version number is associated with the 2nd Edition of the book?",
+    "answer": "2.4.1",
+    "source_pdf": "textbooks/Think_Python_2e.pdf",
+    "source_paragraph": 2
+  },
+  {
+    "id": 41,
+    "question": "What is the title and year of the eBook mentioned in the document?",
+    "answer": "Narrative of a Voyage to Senegal in 1816",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "source_paragraph": 2
+  },
+  {
+    "id": 42,
+    "question": "Who are the authors of the Narrative of a Voyage to Senegal in 1816?",
+    "answer": "Jean Baptiste Henri Savigny and Alexandre Corr\u00e9ard",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "source_paragraph": 3
+  },
+  {
+    "id": 43,
+    "question": "Who produced the eBook file from images made available by gallica?",
+    "answer": "Robert Connal, Piotr Przemyslaw Karwasz and PG Distributed Proofreaders.",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "source_paragraph": 4
+  },
+  {
+    "id": 44,
+    "question": "How many persons were originally embarked upon the raft, and how many remained alive thirteen days later?",
+    "answer": "Of one hundred and fifty persons embarked upon the raft, and left to their fate, only fifteen remained alive thirteen days afterwards",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "source_paragraph": 5
+  },
+  {
+    "id": 45,
+    "question": "Explain what life constituted for the fifteen survivors when they were miraculously saved.",
+    "answer": "life constituted the sole possession, being literally stripped of every thing.",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "source_paragraph": 5
+  },
+  {
+    "id": 46,
+    "question": "What did benevolent individuals in Paris recently open for the relief of the survivors?",
+    "answer": "a subscription for their relief",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "source_paragraph": 5
+  },
+  {
+    "id": 47,
+    "question": "Who will feel great pleasure in becoming the medium for transmitting subscriptions from this country to the unfortunate sufferers?",
+    "answer": "Mr. Colburn",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "source_paragraph": 5
+  },
+  {
+    "id": 48,
+    "question": "By whose order was the voyage to Senegal undertaken?",
+    "answer": "UNDERTAKEN BY ORDER OF THE FRENCH GOVERNMENT",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "source_paragraph": 6
+  },
+  {
+    "id": 49,
+    "question": "What are some of the key events and locations comprised in the narrative following the shipwreck of the Medusa?",
+    "answer": "THE SUFFERINGS OF THE CREW, AND THE VARIOUS OCCURRENCES ON BOARD THE RAFT, IN THE DESERT OF ZAARA, AT ST. LOUIS, AND AT THE CAMP OF DACCARD.",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "source_paragraph": 6
+  },
+  {
+    "id": 50,
+    "question": "Compare the main authors of the narrative with the individuals who provided illustrations and notes by identifying who contributed the notes and who authored the book.",
+    "answer": "The book was authored by J.B. Henry Savigny and Alexander Corr\u00e9ard, and it was illustrated with the notes of M. Bredif.",
+    "source_pdf": "textbooks/A_History_of_Science.txt",
+    "source_paragraph": 6
+  }
+]

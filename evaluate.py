@@ -14,20 +14,20 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import errors as genai_errors
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+# Import from rag_answer.py instead of redefining (Fix 2)
+from rag_answer import (
+    CONFIDENCE_THRESHOLD,
+    ANSWER_PROMPT_TEMPLATE,
+    retrieve_chunks,
+    _encode,
+)
 
 load_dotenv()
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
-ANSWER_PROMPT_TEMPLATE = (
-    "Answer the question using the provided context when it is relevant. "
-    "You may also draw on your general knowledge to give a complete answer. "
-    "If you are genuinely unsure or the context contradicts your knowledge, "
-    'say "I cannot find this in the available documents."\n\n'
-    "Context:\n{context}\n\nQuestion: {question}"
-)
 
 # ---------------------------------------------------------------------------
 # Rate limiter — simple fixed delay (5 s between calls = 12 RPM)
@@ -133,33 +133,34 @@ class BM25Index:
 
 
 # ---------------------------------------------------------------------------
-# Embedding retriever
+# Embedding retriever — uses ONNX encoder from rag_answer.py (Fix 2)
 # ---------------------------------------------------------------------------
 
 class EmbeddingRetriever:
-    def __init__(self, collection, model_name="all-MiniLM-L6-v2"):
+    def __init__(self, collection):
         self.collection = collection
-        self.encoder = SentenceTransformer(model_name)
 
     def query(self, question, n=3):
-        emb = self.encoder.encode([question]).tolist()
+        q_emb = _encode(question)
         results = self.collection.query(
-            query_embeddings=emb,
+            query_embeddings=q_emb,
             n_results=n,
         )
         items = []
         for i in range(len(results["ids"][0])):
+            dist = results["distances"][0][i]
+            score = 1.0 / (1.0 + dist)
             items.append({
                 "text": results["documents"][0][i],
                 "source": results["metadatas"][0][i].get("source", ""),
                 "chunk_index": results["metadatas"][0][i].get("chunk_index", 0),
-                "score": 1.0 - results["distances"][0][i],
+                "score": score,
             })
         return items
 
 
 # ---------------------------------------------------------------------------
-# Hybrid retriever
+# Hybrid retriever — rank-based fusion (Fix 3)
 # ---------------------------------------------------------------------------
 
 class HybridRetriever:
@@ -171,17 +172,13 @@ class HybridRetriever:
         bm25_results = self.bm25.query(question, n=n)
         emb_results = self.emb.query(question, n=n)
 
-        seen = set()
-        fused = []
-        for r in bm25_results + emb_results:
-            key = r["text"][:100]
-            if key in seen:
-                continue
-            seen.add(key)
-            fused.append(r)
-
-        fused.sort(key=lambda x: x["score"], reverse=True)
-        return fused[:n]
+        scores, items = {}, {}
+        for results in (bm25_results, emb_results):
+            for rank, r in enumerate(results, 1):
+                key = (r["source"], r["chunk_index"])
+                scores[key] = scores.get(key, 0) + 1 / (60 + rank)
+                items[key] = r
+        return [items[k] for k in sorted(scores, key=scores.get, reverse=True)[:n]]
 
 
 # ---------------------------------------------------------------------------
@@ -190,8 +187,6 @@ class HybridRetriever:
 
 def ask_gemini(prompt, max_retries=15):
     client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-    # Acquire rate limiter token ONLY before the initial attempt.
-    # Retries use the same token — they just wait for API cooldown.
     _ratelimiter.wait()
     for attempt in range(max_retries):
         try:
@@ -204,7 +199,6 @@ def ask_gemini(prompt, max_retries=15):
         except genai_errors.ClientError as e:
             err_str = str(e)
             if "RESOURCE_EXHAUSTED" in err_str or "429" in err_str:
-                # Try to extract retry delay from error message
                 import re
                 match = re.search(r"retry\s+delay[:\s]+(\d+)", err_str, re.IGNORECASE)
                 match2 = re.search(r"in\s+(\d+)\s*seconds?", err_str, re.IGNORECASE)
@@ -277,6 +271,46 @@ def expand_query(question: str) -> str:
         if len(expanded) < len(question) + 100:
             return expanded
     return question
+
+
+# ---------------------------------------------------------------------------
+# Answer correctness check using ground-truth labels (Fix 4)
+# ---------------------------------------------------------------------------
+
+def is_correct(system_answer, is_answerable, ground_truth_answer=None):
+    """
+    Determine correctness using ground-truth labels.
+    - Unanswerable: correct if system refuses.
+    - Answerable: check key information overlap with correct_answer.
+    """
+    refused = (
+        "cannot find" in system_answer.lower()
+        or "not find" in system_answer.lower()
+        or "no book found" in system_answer.lower()
+    )
+
+    if not is_answerable:
+        return refused
+
+    if refused:
+        return False
+
+    # Compare against ground-truth correct_answer
+    if ground_truth_answer and len(ground_truth_answer) > 5:
+        gt_lower = ground_truth_answer.lower()
+        sys_lower = system_answer.lower()
+
+        # Extract meaningful words (>= 3 chars) from ground truth
+        gt_words = [w for w in gt_lower.split() if len(w) >= 3]
+
+        # Require at least 40% of meaningful ground-truth words to appear
+        if gt_words:
+            matches = sum(1 for w in gt_words if w in sys_lower)
+            ratio = matches / len(gt_words)
+            return ratio >= 0.4
+
+    # Fallback: answer is substantive and not a refusal
+    return len(system_answer) >= 20
 
 
 # ---------------------------------------------------------------------------
@@ -368,36 +402,22 @@ def run_router(question, bm25_index, emb_retriever, hybrid_retriever):
 
 
 # ---------------------------------------------------------------------------
-# Answer correctness check
+# Recall@5 evaluation (Fix 4)
 # ---------------------------------------------------------------------------
 
-def is_correct(system_answer, is_answerable, ground_truth_answer=None):
+def recall_at_5(question, source_pdf, retrieval_fn):
     """
-    - Unanswerable: correct if system refuses.
-    - Answerable:  correct if answer is substantive and not a refusal.
-      Uses keyword overlap as a signal but defaults to lenient scoring
-      since the same answer can be phrased very differently.
+    Check if the source_pdf appears in the top-5 retrieved chunks.
+    Returns 1 if found, 0 if not, None if no source_pdf (catalog questions).
     """
-    refused = "cannot find" in system_answer.lower() or "not find" in system_answer.lower() or "no book found" in system_answer.lower()
-
-    if not is_answerable:
-        return refused
-
-    if refused:
-        return False
-
-    # If answer is very short, it's likely incomplete
-    if len(system_answer) < 20:
-        return False
-
-    # Keyword overlap — lenient: 1+ meaningful keyword match is enough
-    if ground_truth_answer and len(ground_truth_answer) > 10:
-        gt_keywords = set(ground_truth_answer.lower().split()[:10])
-        sys_lower = system_answer.lower()
-        matches = sum(1 for kw in gt_keywords if kw in sys_lower and len(kw) > 2)
-        return matches >= 1
-
-    return True
+    if not source_pdf:
+        return None
+    chunks = retrieval_fn(question, n=5)
+    retrieved_sources = {c["source"] for c in chunks}
+    # Normalize paths for comparison
+    norm_source = source_pdf.replace("\\", "/").lower()
+    norm_retrieved = {s.replace("\\", "/").lower() for s in retrieved_sources}
+    return int(norm_source in norm_retrieved)
 
 
 # ---------------------------------------------------------------------------
@@ -407,9 +427,8 @@ def is_correct(system_answer, is_answerable, ground_truth_answer=None):
 def main():
     print("Loading ground truth...")
     gt_items = load_ground_truth()
-    questions = load_all_questions()  # (qid, question_text, is_answerable, expected_route)
+    questions = load_all_questions()
 
-    # Build a lookup from the GT
     gt_by_id = {item["id"]: item for item in gt_items}
 
     print("Loading ChromaDB...")
@@ -420,7 +439,7 @@ def main():
     print("Building BM25 index...")
     bm25_index = BM25Index(all_chunks)
 
-    print("Loading embedding model...")
+    print("Loading embedding model (via rag_answer ONNX)...")
     emb_retriever = EmbeddingRetriever(collection)
 
     print("Setting up hybrid...")
@@ -477,8 +496,6 @@ def main():
                 print(f"  [{i+1}/{len(questions)}] done", flush=True)
 
         all_config_results[config_name] = results
-
-        # Brief pause between configs
         time.sleep(2)
 
     # ------------------------------------------------------------------
@@ -536,6 +553,47 @@ def main():
     all_config_results["Router"] = router_results
 
     # ------------------------------------------------------------------
+    # Recall@5 evaluation (Fix 4)
+    # ------------------------------------------------------------------
+    print(f"\n{'='*60}")
+    print("RECALL@5 EVALUATION")
+    print(f"{'='*60}")
+
+    recall_configs = {
+        "BM25": bm25_index.query,
+        "Vector only": emb_retriever.query,
+        "Hybrid": hybrid_retriever.query,
+    }
+
+    all_recall = {}
+    for config_name, retrieval_fn in recall_configs.items():
+        hits = 0
+        total = 0
+        for qid, question, is_answerable, expected_route in questions:
+            gt_item = gt_by_id.get(qid, {})
+            source_pdf = gt_item.get("source_pdf")
+            if not source_pdf:
+                continue
+            total += 1
+            hits += recall_at_5(question, source_pdf, retrieval_fn)
+
+        all_recall[config_name] = (hits, total)
+        print(f"  {config_name:<15}: Recall@5 = {hits}/{total} ({100*hits/max(total,1):.1f}%)")
+
+    # Router recall (uses hybrid retriever)
+    router_hits = 0
+    router_total = 0
+    for qid, question, is_answerable, expected_route in questions:
+        gt_item = gt_by_id.get(qid, {})
+        source_pdf = gt_item.get("source_pdf")
+        if not source_pdf:
+            continue
+        router_total += 1
+        router_hits += recall_at_5(question, source_pdf, hybrid_retriever.query)
+    all_recall["Router"] = (router_hits, router_total)
+    print(f"  {'Router':<15}: Recall@5 = {router_hits}/{router_total} ({100*router_hits/max(router_total,1):.1f}%)")
+
+    # ------------------------------------------------------------------
     # Summary
     # ------------------------------------------------------------------
     print(f"\n{'='*60}")
@@ -544,7 +602,7 @@ def main():
     print(f"Test set: {len(questions)} questions")
     print()
 
-    header = f"{'Config':<15} | {'Answer Acc':>11} | {'Refusal Rate':>13} | {'Avg Latency':>11} | {'Est Cost/q':>10}"
+    header = f"{'Config':<15} | {'Answer Acc':>11} | {'Refusal Rate':>13} | {'Avg Latency':>11} | {'Est Cost/q':>10} | {'Recall@5':>9}"
     print(header)
     print("-" * len(header))
 
@@ -559,12 +617,15 @@ def main():
         )
         avg_latency = sum(r["latency"] for r in results) / max(n, 1)
         avg_cost = sum(r["cost"] for r in results) / max(n, 1)
+        r_hits, r_total = all_recall.get(config_name, (0, 0))
+        recall_str = f"{r_hits}/{r_total} ({100*r_hits/max(r_total,1):.1f}%)" if r_total > 0 else "N/A"
 
         print(
             f"{config_name:<15} | {correct_count}/{n:<5} {100*correct_count/max(n,1):5.1f}% | "
             f"{refused_count}/{n:<5} {100*refused_count/max(n,1):5.1f}% | "
             f"{avg_latency:8.2f}s | "
-            f"${avg_cost:.6f}"
+            f"${avg_cost:.6f} | "
+            f"{recall_str}"
         )
 
     # Router breakdown
@@ -602,6 +663,7 @@ def main():
     # ------------------------------------------------------------------
     output = {
         "configs": all_config_results,
+        "recall_at_5": all_recall,
         "total_questions": len(questions),
         "misrouted": misrouted,
     }

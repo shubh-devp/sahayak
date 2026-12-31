@@ -107,7 +107,8 @@ def build_index(model):
             continue
 
         # Embed this document's chunks immediately
-        embeddings = model.encode(chunks, show_progress_bar=False).tolist()
+        embeddings = model.encode(chunks, show_progress_bar=False,
+                                  normalize_embeddings=True).tolist()
         ids = [str(uuid.uuid4()) for _ in chunks]
         metadatas = [{"source": source} for _ in chunks]
 
